@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>DEMO STUDIO — Film Production</title>
+  <meta name="description" content="DEMO STUDIO — Stories that stay with you. Independent films, short films and cinematic storytelling.">
+  <style>
+    :root{--bg:#090909;--panel:#121212;--gold:#e01824;--cream:#f1f1f1;--muted:#a7a7a7}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,90%);margin:auto}
+    header{position:absolute;top:0;left:0;width:100%;z-index:5;border-bottom:1px solid #ffffff20}
+    .nav{height:82px;display:flex;align-items:center;justify-content:space-between}
+    .brand{font-family:Georgia,serif;letter-spacing:.22em;font-size:20px;color:var(--gold)}
+    nav{display:flex;gap:28px;font-size:12px;letter-spacing:.15em;text-transform:uppercase}
+    nav a:hover,.text-link:hover{color:var(--gold)}.menu{display:none;background:none;border:1px solid #777;color:white;padding:8px 12px}
+    .hero{min-height:760px;display:flex;align-items:center;position:relative;background:linear-gradient(90deg,#080808 0%,#080808df 42%,#08080855 100%),url('https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=2000&q=85') center/cover}
+    .hero:after{content:"";position:absolute;inset:auto 0 0;height:180px;background:linear-gradient(transparent,var(--bg))}
+    .hero-content{position:relative;z-index:1;padding-top:100px;max-width:720px}
+    .eyebrow{color:var(--gold);font-size:11px;letter-spacing:.3em;text-transform:uppercase}
+    h1,h2{font-family:Georgia,'Times New Roman',serif;font-weight:400;line-height:1.08}
+    h1{font-size:clamp(48px,8vw,94px);margin:20px 0}h1 span{color:var(--gold);font-style:italic}
+    .lead{max-width:540px;color:#c6c1b8;font-size:17px}
+    .actions{display:flex;gap:14px;flex-wrap:wrap;margin-top:34px}
+    .btn{display:inline-block;padding:14px 23px;border:1px solid var(--gold);font-size:11px;letter-spacing:.16em;text-transform:uppercase;transition:.2s}
+    .btn.primary{background:var(--gold);color:#fff}.btn:hover{background:#ff303b;color:#fff}
+    section{padding:105px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:30px;margin-bottom:42px}
+    h2{font-size:clamp(36px,5vw,58px);margin:10px 0}.muted{color:var(--muted);max-width:460px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+    .about-image{min-height:430px;background:url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=1100&q=85') center/cover;filter:saturate(.65)}
+    .about-copy p{color:var(--muted);max-width:520px}.gold-line{width:64px;height:1px;background:var(--gold);margin:25px 0}
+    .films{background:#101010}.film-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+    .film-card{background:#171717;border:1px solid #ffffff12}.film-poster{height:300px;background-size:cover;background-position:center;position:relative}
+    .film-poster:after{content:"";position:absolute;inset:0;background:linear-gradient(transparent,#0009)}
+    .film-card:nth-child(1) .film-poster{background-image:url('https://images.unsplash.com/photo-1518709268805-4e9042af9f23?auto=format&fit=crop&w=900&q=80')}
+    .film-card:nth-child(2) .film-poster{background-image:url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=900&q=80')}
+    .film-card:nth-child(3) .film-poster{background-image:url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80')}
+    .film-info{padding:22px}.film-info small{color:var(--gold);letter-spacing:.16em;text-transform:uppercase;font-size:10px}.film-info h3{font-family:Georgia,serif;font-size:24px;font-weight:400;margin:8px 0}
+    .film-info p{color:var(--muted);font-size:13px;margin:0}
+    .quote{text-align:center;background:linear-gradient(#080808c9,#080808e8),url('https://images.unsplash.com/photo-1478720568477-152d9b164e26?auto=format&fit=crop&w=1800&q=80') center/cover}
+    blockquote{font:italic clamp(28px,4vw,48px)/1.25 Georgia,serif;max-width:850px;margin:20px auto;color:#eee}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px}.contact-card{border:1px solid #ffffff20;padding:30px}
+    .contact-card p{color:var(--muted)}.contact-placeholder{color:var(--gold);font-size:13px;letter-spacing:.08em}
+    footer{border-top:1px solid #ffffff20;padding:28px 0;color:#888;font-size:12px}.footer-inner{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    @media(max-width:760px){.nav{height:70px}nav{display:none;position:absolute;top:70px;left:0;width:100%;padding:22px 5%;background:#0b0b0b;flex-direction:column;gap:18px}nav.open{display:flex}.menu{display:block}.hero{min-height:700px;background-position:58% center}.about-grid,.contact-grid{grid-template-columns:1fr;gap:35px}.about-image{min-height:300px}.film-grid{grid-template-columns:1fr}.film-poster{height:340px}section{padding:75px 0}.section-head{display:block}.lead{font-size:15px}}
+  </style>
+</head>
+<body>
+<header><div class="wrap nav">
+  <a class="brand" href="#home"><span style="color:#f2f2f2">DEMO</span><span style="display:block;font:10px Arial,sans-serif;letter-spacing:.42em;color:#e01824;margin-top:-5px">STUDIO</span></a>
+  <nav id="nav"><a href="#about">Studio</a><a href="#films">Our Films</a><a href="#vision">Our Vision</a><a href="#contact">Contact</a></nav>
+  <button class="menu" aria-label="Toggle navigation" onclick="document.getElementById('nav').classList.toggle('open')">MENU</button>
+</div></header>
+<main>
+  <section class="hero" id="home"><div class="wrap hero-content">
+    <div class="eyebrow">Independent Film Production</div>
+    <h1>Stories that<br><span>stay with you.</span></h1>
+    <p class="lead">We believe every frame has a feeling, every story has a soul, and every film can leave a lasting impression.</p>
+    <div class="actions"><a class="btn primary" href="#films">Discover our work</a><a class="btn" href="#contact">Work with us</a></div>
+  </div></section>
+  <section id="about"><div class="wrap about-grid">
+    <div class="about-image" role="img" aria-label="Cinema seats and screen"></div>
+    <div class="about-copy"><div class="eyebrow">The Studio</div><h2>Cinema begins<br>with a <span style="color:var(--gold);font-style:italic">feeling.</span></h2><div class="gold-line"></div>
+      <p>DEMO STUDIO is an independent film production studio focused on meaningful stories and honest emotions. We are building our journey one frame at a time, with a love for cinema and the people behind it.</p>
+      <p>From intimate short films to ambitious stories, our aim is simple: create work that connects.</p>
+    </div>
+  </div></section>
+  <section class="films" id="films"><div class="wrap">
+    <div class="section-head"><div><div class="eyebrow">Selected work</div><h2>Stories in the making.</h2></div><p class="muted">Our film collection will grow here. Replace these sample projects with your real short films, posters and trailers.</p></div>
+    <div class="film-grid">
+      <article class="film-card"><div class="film-poster"></div><div class="film-info"><small>Short Film · Coming Soon</small><h3>Project One</h3><p>A new story is taking shape.</p></div></article>
+      <article class="film-card"><div class="film-poster"></div><div class="film-info"><small>Short Film · In Development</small><h3>Project Two</h3><p>More details will be revealed soon.</p></div></article>
+      <article class="film-card"><div class="film-poster"></div><div class="film-info"><small>Behind the Scenes</small><h3>The Making</h3><p>A glimpse into our creative process.</p></div></article>
+    </div>
+  </div></section>
+  <section class="quote" id="vision"><div class="wrap"><div class="eyebrow">Our Vision</div><blockquote>“We don't just make films. We create moments people carry with them.”</blockquote><div class="eyebrow">DEMO STUDIO</div></div></section>
+  <section id="contact"><div class="wrap contact-grid">
+    <div><div class="eyebrow">Get in touch</div><h2>Let's create<br>something <span style="color:var(--gold);font-style:italic">meaningful.</span></h2><p class="muted">Have a story, collaboration idea or project in mind? We'd love to hear from you.</p></div>
+    <div class="contact-card"><div class="eyebrow">Contact details</div><h3 style="font-family:Georgia,serif;font-weight:400;font-size:25px">Start a conversation</h3>
+      <p class="contact-placeholder">YOUR EMAIL ADDRESS</p><p class="contact-placeholder">YOUR INSTAGRAM LINK</p><p class="contact-placeholder">YOUR CITY / LOCATION</p>
+      <p style="font-size:12px">Replace the placeholder details above with your official contact information before publishing.</p>
+    </div>
+  </div></section>
+</main>
+<footer><div class="wrap footer-inner"><span class="brand">DEMO <span style="color:#e01824">STUDIO</span></span><span>© 2026 DEMO STUDIO. All rights reserved.</span><span>Independent stories. Cinematic vision.</span></div></footer>
+</body></html>
